@@ -1,0 +1,8 @@
+# Export-ignore development files from Composer packages
+/tests export-ignore
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/CHANGELOG.md export-ignore
+/phpunit.xml export-ignore
+/phpunit.xml.dist export-ignore

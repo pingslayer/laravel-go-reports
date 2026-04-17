@@ -1,0 +1,42 @@
+{
+    "name": "pingslayer/laravel-go-reports",
+    "description": "High-performance Laravel reporting engine using an embedded Go sidecar for streaming millions of rows with zero memory bloat.",
+    "license": "MIT",
+    "keywords": ["laravel", "go", "reports", "streaming", "mysql", "performance", "json"],
+    "type": "library",
+    "require": {
+        "php": "^8.1",
+        "guzzlehttp/guzzle": "^7.0",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0",
+        "phpunit/phpunit": "^10.0"
+    },
+    "authors": [
+        {
+            "name": "pingslayer",
+            "email": "ronaldprajval7@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "LaravelGoReports\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LaravelGoReports\\LaravelGoReportsServiceProvider"
+            ],
+            "aliases": {
+                "JSONReport": "LaravelGoReports\\JSONReport"
+            }
+        }
+    }
+}

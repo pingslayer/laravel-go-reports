@@ -1,0 +1,27 @@
+# Composer
+/vendor/
+composer.lock
+
+# Environment
+.env
+.env.backup
+.env.production
+
+# IDEs
+/.idea
+/.vscode
+/.cursor
+.DS_Store
+Thumbs.db
+
+# Laravel Specific
+/storage/*.key
+/public/storage
+/public/build
+/node_modules
+
+# Go Engine
+# We specifically do NOT ignore /bin/ as we bundle pre-compiled binaries 
+# for a plug-and-play experience.
+go-source/tests/integration/*.db
+go-source/tests/integration/*.log
