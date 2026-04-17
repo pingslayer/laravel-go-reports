@@ -1,6 +1,11 @@
 # 📦 Laravel Go Reports (The Eloquent Tunnel)
 
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/pingslayer/laravel-go-reports.svg?style=flat-square)](https://packagist.org/packages/pingslayer/laravel-go-reports)
+[![Total Downloads](https://img.shields.io/packagist/dt/pingslayer/laravel-go-reports.svg?style=flat-square)](https://packagist.org/packages/pingslayer/laravel-go-reports)
+[![License](https://img.shields.io/packagist/l/pingslayer/laravel-go-reports.svg?style=flat-square)](https://packagist.org/packages/pingslayer/laravel-go-reports)
+
 A professional-grade reporting package for Laravel that "Tunnels" complex Eloquent queries to an embedded Go service for high-speed JSON streaming.
+
 
 ---
 
