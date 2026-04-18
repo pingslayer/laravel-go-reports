@@ -37,20 +37,28 @@ php artisan vendor:publish --provider="LaravelGoReports\LaravelGoReportsServiceP
 
 ## 📖 Usage
 
-### Using the Eloquent Tunnel (Recommended)
-You can directly pipe any Laravel Query or Eloquent Builder into the engine. Go will handle the high-speed streaming without PHP memory issues.
+### Using the Eloquent Tunnel
+You can directly pipe either a **Laravel Model** or the **DB Facade** (Query Builder) into the engine. The Tunnel automatically extracts the underlying SQL and Bindings.
 
+#### Option A: Using an Eloquent Model
 ```php
 use LaravelGoReports\JSONReport;
+use App\Models\User;
 
-public function export() {
-    $query = User::join('orders', 'users.id', '=', 'orders.user_id')
-                 ->where('orders.total', '>', 500)
-                 ->orderBy('orders.created_at', 'desc');
+return JSONReport::fromEloquent(
+    User::join('orders', 'users.id', '=', 'orders.user_id')
+        ->where('orders.status', 'paid')
+);
+```
 
-    // Returns a StreamedResponse directly to the browser
-    return JSONReport::fromEloquent($query);
-}
+#### Option B: Using the DB Facade
+```php
+use LaravelGoReports\JSONReport;
+use Illuminate\Support\Facades\DB;
+
+return JSONReport::fromEloquent(
+    DB::table('reports')->where('amount', '>', 500)
+);
 ```
 
 ### Advanced: Passing Raw SQL & Bindings
